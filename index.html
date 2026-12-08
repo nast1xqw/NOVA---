@@ -97,7 +97,7 @@
         </div>
 
         <div class="projects-grid">
-          <article class="project-card reveal">
+          <article class="project-card reveal" data-title="Тишина форм" data-location="Moscow · Residential" data-area="86 м²" data-style="Современный минимализм" data-description="Квартира, в которой спокойная палитра, натуральные фактуры и мягкий свет создают ощущение тишины в центре большого города.">
             <div class="project-image">
               <img
                 src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=85"
@@ -105,6 +105,7 @@
                 loading="lazy"
               />
               <span class="project-number">01</span>
+            <button class="project-open" type="button" aria-label="Подробнее о проекте: Тишина форм">Подробнее <span aria-hidden="true">↗</span></button>
             </div>
 
             <div class="project-info">
@@ -116,7 +117,7 @@
             </div>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card reveal" data-title="Природа внутри" data-location="Saint Petersburg · House" data-area="142 м²" data-style="Современная органика" data-description="Загородный дом с естественными материалами, тёплым деревом и визуальной связью с окружающим ландшафтом.">
             <div class="project-image">
               <img
                 src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1100&q=85"
@@ -124,6 +125,7 @@
                 loading="lazy"
               />
               <span class="project-number">02</span>
+            <button class="project-open" type="button" aria-label="Подробнее о проекте: Природа внутри">Подробнее <span aria-hidden="true">↗</span></button>
             </div>
 
             <div class="project-info">
@@ -135,7 +137,7 @@
             </div>
           </article>
 
-          <article class="project-card reveal">
+          <article class="project-card reveal" data-title="Новая классика" data-location="Kazan · Apartment" data-area="104 м²" data-style="Современная классика" data-description="Сдержанная интерпретация классики: выразительные пропорции, лаконичная мебель и деликатные акценты.">
             <div class="project-image">
               <img
                 src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1100&q=85"
@@ -143,6 +145,7 @@
                 loading="lazy"
               />
               <span class="project-number">03</span>
+            <button class="project-open" type="button" aria-label="Подробнее о проекте: Новая классика">Подробнее <span aria-hidden="true">↗</span></button>
             </div>
 
             <div class="project-info">
@@ -362,6 +365,27 @@
         </form>
       </section>
     </main>
+
+    <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
+      <div class="dialog-layout">
+        <div class="dialog-image-wrap">
+          <img class="dialog-image" id="dialogImage" src="" alt="" />
+        </div>
+        <div class="dialog-content">
+          <button class="dialog-close" type="button" aria-label="Закрыть окно">×</button>
+          <p class="eyebrow">NŌVA — SELECTED PROJECT</p>
+          <p class="dialog-index" id="dialogIndex">PROJECT / 01</p>
+          <h2 id="dialogTitle">Название проекта</h2>
+          <p class="dialog-description" id="dialogDescription"></p>
+          <dl class="dialog-details">
+            <div><dt>Расположение</dt><dd id="dialogLocation"></dd></div>
+            <div><dt>Площадь</dt><dd id="dialogArea"></dd></div>
+            <div><dt>Стиль</dt><dd id="dialogStyle"></dd></div>
+          </dl>
+          <a class="main-button dialog-cta" href="#contacts">Обсудить похожий проект <span>↗</span></a>
+        </div>
+      </div>
+    </dialog>
 
     <footer class="footer">
       <a href="#top" class="logo">NŌVA<span>.</span></a>
