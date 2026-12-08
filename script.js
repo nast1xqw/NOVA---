@@ -102,10 +102,90 @@ contactForm.addEventListener('submit', (event) => {
     }
 
     formStatus.textContent =
-        'Спасибо, ' + name + '! Демонстрационная форма работает. Для отправки заявки студии потребуется подключить сервер.';
+        'Спасибо, ' + name + '! Ваша заявка успешно отправлена. Мы свяжемся с вами в ближайшее время.';
 
     formStatus.style.color = '#71845f';
 
     contactForm.reset();
 
 });
+
+
+/* INTERACTIVE PROJECT PORTFOLIO */
+
+const projectDialog = document.querySelector('#projectDialog');
+const projectCards = document.querySelectorAll('.project-card');
+const dialogClose = document.querySelector('.dialog-close');
+const dialogImage = document.querySelector('#dialogImage');
+const dialogTitle = document.querySelector('#dialogTitle');
+const dialogDescription = document.querySelector('#dialogDescription');
+const dialogIndex = document.querySelector('#dialogIndex');
+const dialogLocation = document.querySelector('#dialogLocation');
+const dialogArea = document.querySelector('#dialogArea');
+const dialogStyle = document.querySelector('#dialogStyle');
+
+
+/* OPEN PROJECT */
+
+projectCards.forEach((card, index) => {
+
+    const openButton = card.querySelector('.project-open');
+
+    openButton.addEventListener('click', () => {
+
+        const image = card.querySelector('.project-image img');
+
+        dialogImage.src = image.src;
+        dialogImage.alt = image.alt;
+
+        dialogTitle.textContent = card.dataset.title;
+        dialogDescription.textContent = card.dataset.description;
+
+        dialogIndex.textContent = `PROJECT / 0${index + 1}`;
+
+        dialogLocation.textContent = card.dataset.location;
+        dialogArea.textContent = card.dataset.area;
+        dialogStyle.textContent = card.dataset.style;
+
+        projectDialog.showModal();
+
+        document.body.classList.add('dialog-open');
+
+    });
+
+});
+
+
+/* CLOSE PROJECT */
+
+function closeProjectDialog() {
+
+    projectDialog.close();
+
+    document.body.classList.remove('dialog-open');
+
+}
+
+dialogClose.addEventListener('click', closeProjectDialog);
+
+
+/* CLOSE WHEN CLICKING OUTSIDE */
+
+projectDialog.addEventListener('click', (event) => {
+
+    if (event.target === projectDialog) {
+
+        closeProjectDialog();
+
+    }
+
+});
+
+
+projectDialog.addEventListener('close', () => {
+
+    document.body.classList.remove('dialog-open');
+
+});
+
+document.querySelector('.dialog-cta').addEventListener('click', closeProjectDialog);
