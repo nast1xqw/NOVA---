@@ -96,8 +96,14 @@
           </p>
         </div>
 
+        <div class="project-filters" role="group" aria-label="Фильтр проектов">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Все проекты</button>
+          <button class="filter-button" type="button" data-filter="apartment" aria-pressed="false">Квартиры</button>
+          <button class="filter-button" type="button" data-filter="house" aria-pressed="false">Загородные дома</button>
+        </div>
+
         <div class="projects-grid">
-          <article class="project-card reveal" data-title="Тишина форм" data-location="Moscow · Residential" data-area="86 м²" data-style="Современный минимализм" data-description="Квартира, в которой спокойная палитра, натуральные фактуры и мягкий свет создают ощущение тишины в центре большого города.">
+          <article class="project-card reveal" data-title="Тишина форм" data-location="Moscow · Residential" data-area="86 м²" data-style="Современный минимализм" data-description="Квартира, в которой спокойная палитра, натуральные фактуры и мягкий свет создают ощущение тишины в центре большого города." data-category="apartment" data-images="[&quot;https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=1400&amp;q=85&quot;, &quot;https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=1400&amp;q=85&quot;, &quot;https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=1400&amp;q=85&quot;, &quot;https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&amp;fit=crop&amp;w=1400&amp;q=85&quot;]">
             <div class="project-image">
               <img
                 src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=85"
@@ -117,7 +123,7 @@
             </div>
           </article>
 
-          <article class="project-card reveal" data-title="Природа внутри" data-location="Saint Petersburg · House" data-area="142 м²" data-style="Современная органика" data-description="Загородный дом с естественными материалами, тёплым деревом и визуальной связью с окружающим ландшафтом.">
+          <article class="project-card reveal" data-title="Природа внутри" data-location="Saint Petersburg · House" data-area="142 м²" data-style="Современная органика" data-description="Загородный дом с естественными материалами, тёплым деревом и визуальной связью с окружающим ландшафтом." data-category="house" data-images="[&quot;https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=1400&amp;q=85&quot;, &quot;https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=1400&amp;q=85&quot;, &quot;https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=1400&amp;q=85&quot;]">
             <div class="project-image">
               <img
                 src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1100&q=85"
@@ -137,7 +143,7 @@
             </div>
           </article>
 
-          <article class="project-card reveal" data-title="Новая классика" data-location="Kazan · Apartment" data-area="104 м²" data-style="Современная классика" data-description="Сдержанная интерпретация классики: выразительные пропорции, лаконичная мебель и деликатные акценты.">
+          <article class="project-card reveal" data-title="Новая классика" data-location="Kazan · Apartment" data-area="104 м²" data-style="Современная классика" data-description="Сдержанная интерпретация классики: выразительные пропорции, лаконичная мебель и деликатные акценты." data-category="apartment" data-images="[&quot;https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=1400&amp;q=85&quot;, &quot;https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&amp;fit=crop&amp;w=1400&amp;q=85&quot;, &quot;https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=1400&amp;q=85&quot;]">
             <div class="project-image">
               <img
                 src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1100&q=85"
@@ -368,8 +374,15 @@
 
     <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
       <div class="dialog-layout">
-        <div class="dialog-image-wrap">
-          <img class="dialog-image" id="dialogImage" src="" alt="" />
+        <div class="dialog-gallery">
+          <div class="dialog-image-wrap">
+            <img class="dialog-image" id="dialogImage" src="" alt="" />
+            <button class="gallery-arrow gallery-prev" id="galleryPrev" type="button" aria-label="Предыдущее фото">‹</button>
+            <button class="gallery-arrow gallery-next" id="galleryNext" type="button" aria-label="Следующее фото">›</button>
+            <span class="gallery-counter" id="galleryCounter" aria-live="polite">1 / 1</span>
+          </div>
+          <div class="gallery-thumbnails" id="galleryThumbnails" aria-label="Миниатюры фотографий проекта"></div>
+          <p class="gallery-hint">Используйте стрелки ← → для переключения фотографий</p>
         </div>
         <div class="dialog-content">
           <button class="dialog-close" type="button" aria-label="Закрыть окно">×</button>
